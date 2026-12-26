@@ -28,8 +28,8 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 .placa .num{display:block;font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums}
 .placa .poco{color:var(--rojo)}
 #pausa,#son{position:absolute;right:12px;width:44px;height:44px;border-radius:14px;background:var(--papel);pointer-events:auto;padding:10px;box-shadow:0 3px 0 #07306f33}
-#pausa{top:12px}#son{top:64px}
-#pausa svg,#son svg{width:100%;height:100%;display:block}
+#pausa{top:12px;width:auto;display:flex;align-items:center;gap:7px;padding:10px 14px;font-size:18px;background:var(--sol);box-shadow:0 3px 0 #b98a00}#pausa svg{width:20px;height:22px}#son{top:64px}
+#son svg{width:100%;height:100%;display:block}
 #mapa{position:absolute;left:12px;top:12px;width:104px;height:112px}
 #tubo{position:absolute;left:16px;bottom:26px;width:38px;height:min(calc(34*var(--vh)),210px);border:3px solid var(--papel);border-top:0;border-radius:0 0 12px 12px;background:#ffffff55;box-shadow:0 3px 0 #07306f33}
 #tubo::before{content:"";position:absolute;left:-10px;right:-10px;top:-9px;height:12px;background:var(--papel);clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
@@ -88,7 +88,7 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 .idp{display:grid;grid-template-columns:38% 1fr;gap:12px;flex:1;min-height:0}.idp img{width:100%;border-radius:10px;border:3px solid #fff;box-shadow:0 1px 4px #0004}.idp dl{margin:0;font-size:14px;line-height:1.2}.idp dt{color:#5c6f91;font-size:13px}.idp dd{margin:0 0 5px;font:400 18px/1.1 "Lilita One",sans-serif}.idp input{width:100%;font:400 18px "Lilita One",sans-serif;color:var(--noche);border:0;border-bottom:2px dashed #b9ab86;background:none;padding:2px 0}
 .mrz{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.06em;color:#40527a;white-space:nowrap;overflow:hidden;margin:4px 0 0}
 .corr{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.corr input{flex:1 1 150px;min-width:0;height:44px;font:700 16px Nunito,sans-serif;border:2px solid #b9ab86;border-radius:12px;padding:0 10px;background:#fff;color:var(--noche)}.pg p{margin:0 0 6px;font-size:14px;line-height:1.3}.pg label{font-size:14px;display:flex;gap:8px;align-items:center}.pg label input{width:20px;height:20px;flex:none}
-#pnav{display:flex;gap:10px;align-items:center;justify-content:center;color:#fff;font-weight:800}#guardar{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#07306f99;padding:12px}#guardar[hidden]{display:none}#guardar .hoja{padding:18px 24px 22px;width:min(94%,520px)}#guardar p{margin:6px 0 14px}#pnav button{color:var(--noche)}#pnav .mini{padding:6px 14px}
+#pnav{display:flex;gap:10px;align-items:center;justify-content:center;color:#fff;font-weight:800}#guardar,#permiso{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#07306f99;padding:12px}#guardar[hidden],#permiso[hidden]{display:none}#guardar .hoja,#permiso .hoja{padding:18px 24px 22px;width:min(94%,520px)}#guardar p,#permiso p{margin:6px 0 14px}#pnav button{color:var(--noche)}#pnav .mini{padding:6px 14px}
 #intro{align-items:flex-end;pointer-events:none}#intro .hoja{pointer-events:auto;padding:18px 22px 20px}#intro .hoja p{margin:4px 0 10px}#intro #i0{margin:0;font:400 18px/1.2 "Lilita One",sans-serif;color:var(--azul)}
 #previa{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#d9f2dc;border-radius:14px;padding:6px 12px;margin:0 0 12px;font-size:15px}#previa b{font:400 17px/1.2 "Lilita One",sans-serif;color:#1d6b30}#previa svg{width:24px;height:24px;vertical-align:middle}
 .dos{grid-template-columns:repeat(2,minmax(0,1fr))}#intro .datos{margin-bottom:14px}#intro .num{font-size:28px}
@@ -97,12 +97,12 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 #logros{list-style:none;display:flex;justify-content:center;gap:8px;margin:0 0 12px;padding:0;font-size:13px;line-height:1.2}#logros li{flex:1;color:#5c6f91}#logros .si{color:var(--noche)}#logros svg{display:block;width:44px;height:44px;margin:0 auto 3px}
 #intro{align-items:center;justify-content:flex-end}
 #intro .hoja{width:calc(46*var(--vw));padding:12px 18px}
-#menu{display:grid;grid-template:1fr auto auto auto auto 1fr/1.2fr .8fr;column-gap:16px;padding:14px 28px}
-#menu header{grid-area:2/1}
-#menu #nivs{grid-area:3/1}
-#menu #acc{grid-area:4/1;margin-top:10px}
-#menu #extra{grid-area:5/1;margin-top:10px}
-#heroe{grid-area:1/2/7/3;height:calc(92*var(--vh))}
+#mipas{align-self:start;margin-right:54px;background:var(--papel);border-radius:18px;padding:10px 14px 14px;box-shadow:0 5px 0 #07306f44;display:grid;gap:7px;z-index:1}#mipas h2{margin:0;font-size:20px;font-weight:400;color:var(--azul)}#mipas input{width:100%;min-width:0;height:44px;font:700 16px Nunito,sans-serif;border:2px solid #b9ab86;border-radius:12px;padding:0 10px;background:#fff;color:var(--noche)}#mipas div{display:flex;gap:8px}#mipas #mpdf{flex:1.350}#mipas button{flex:1;padding:9px 8px;white-space:nowrap}.bajo #mipas{padding:7px 12px 12px;gap:5px}.bajo #mipas h2{font-size:17px}.bajo #mipas input{height:38px}
+#menu{display:grid;grid-template:auto minmax(0,1fr)/1.1fr .9fr;column-gap:16px;padding:14px 28px}
+#menu #izq{grid-area:1/1/3/2;align-self:center}
+#mipas{grid-area:1/2}
+#heroe{grid-area:2/2;height:100%;min-height:0}
+#menu #acc,#menu #extra{margin-top:10px}
 #menu h1{font-size:min(calc(8.6*var(--vw)),calc(21*var(--vh)),130px)}
 #menu h1 br{display:none}
 #menu{padding:calc(4*var(--vh)) 28px}#intro .hoja{max-width:470px}#menu #nivs{margin:16px auto 0;width:max-content}
@@ -128,6 +128,9 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 .bajo .datos{margin-bottom:10px}
 .bajo #finmapa{display:none}
 .bajo #menu #nivs{margin-top:10px}
+#mipas .b2,.hoja .b2,.pg .b2{background:#f3e0ae;box-shadow:0 5px 0 #b9ab86}
+.bajo #menu .fila{gap:8px}.bajo #menu .mini{padding:8px 11px;font-size:15px}.bajo #menu #acc,.bajo #menu #extra{margin-top:8px}.bajo #menu h1{font-size:min(calc(8.6*var(--vw)),calc(18*var(--vh)))}.bajo #menu p{margin-top:5px}
+.bajo #pau .b1,.bajo #pau .b2{font-size:18px;padding:10px 16px}.bajo #pau p{margin:4px 0 10px}
 @media(prefers-reduced-motion:reduce){#aviso,#nivel{transition:none}}
 </style>
 </head>
@@ -135,16 +138,18 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 <div id="app" data-v="menu">
 <canvas id="gl" aria-label="Nubis volando sobre Guatemala"></canvas>
 <div id="menu" class="panel">
-<header><h1>Nubis <br>Flight</h1><p>Lleva la lluvia a cada departamento, misión por misión.</p></header>
-<div id="heroe" role="img" aria-label="Nubis saluda con la mano"></div>
+<div id="izq"><header><h1>Nubis <br>Flight</h1><p>Lleva la lluvia a toda Guatemala.</p></header>
 <div class="fila" id="nivs" role="radiogroup" aria-label="Dificultad"><button role="radio" data-n="0">Tranquilo</button><button role="radio" data-n="1">Normal</button><button role="radio" data-n="2">Experto</button></div>
 <div class="fila" id="acc"><button class="b1" id="jugar"></button><div class="fila tri"><button class="b2 mini" id="vermis">Misiones</button><button class="b2 mini" id="libre">Vuelo libre</button><button class="b2 mini" id="verpas">Pasaporte <span class="glo" hidden></span></button></div></div>
 <div class="fila" id="extra" hidden><button class="b2 mini" id="inclinar" hidden>Inclinar el teléfono</button><button class="b2 mini" id="mando" hidden>Conectar mando USB</button></div>
 </div>
+<section id="mipas" aria-labelledby="mpt"><h2 id="mpt">Tu pasaporte</h2><input id="mnom" maxlength="40" placeholder="Tu nombre" autocomplete="name" aria-label="Tu nombre"><input id="mmail" type="email" maxlength="120" placeholder="Tu correo" autocomplete="email" aria-label="Tu correo"><div><button class="b1 mini" id="mpdf">Guardar PDF</button><button class="b2 mini" id="menv">Enviar</button></div></section>
+<div id="heroe" role="img" aria-label="Nubis saluda con la mano"></div>
+</div>
 <div id="hud" hidden>
 <canvas id="mapa"></canvas>
 <div class="placa"><div id="cajat"><span class="num" id="t">0</span>segundos</div><div><span class="num" id="par">1/22</span>misión</div><div class="pts"><span class="num" id="pts">0</span>puntos</div></div>
-<button id="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></svg></button>
+<button id="pausa"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></svg>Pausa</button>
 <button id="son" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" stroke-linejoin="round"/><path id="onda" d="M16 8.5q3 3.500 0 7M19 6q5 6 0 12"/><path id="mudo" d="M16.500 9l5 6m0-6l-5 6" hidden/></svg></button>
 <div id="meta"><span><b id="mn" style="font-weight:400"></b><small id="md"></small></span><svg viewBox="0 0 24 24"><path id="mf" d="M3 6h18l-9 14z" fill="#ffd23f" stroke="#07306f" stroke-width="2" stroke-linejoin="round"/></svg></div>
 <div id="aviso" role="status"><b id="av1"></b><span id="av2"></span></div>
@@ -153,27 +158,28 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 <button id="lluvia"><svg viewBox="0 0 48 40" fill="currentColor"><path d="M13 25a9 9 0 0 1 0-18 12 12 0 0 1 22-1 10 10 0 0 1 1 19z"/><path d="M14 29l-3 8m13-8l-3 8m13-8l-3 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Lluvia</button>
 <div id="palanca" hidden><i></i></div>
 </div>
-<div id="intro" class="panel" hidden><div class="hoja"><div id="previa" hidden><b id="pv1"></b><span id="pv2"></span></div><p id="i0"></p><h2 id="i1"></h2><p id="i2"></p><p class="cul">Cultivo: <b id="ic"></b></p><div class="datos dos"><div><span class="num" id="ia"></span>de lluvia en la semana</div><div><span class="num" id="ib"></span>de tiempo</div></div><div class="fila"><button class="b1" id="volar">¡A volar!</button><button class="b2 mini" id="intropas" hidden>Sellar pasaporte</button></div></div></div>
+<div id="intro" class="panel" hidden><div class="hoja"><div id="previa" hidden><b id="pv1"></b><span id="pv2"></span></div><p id="i0"></p><h2 id="i1"></h2><p id="i2"></p><p class="cul">Cultivo: <b id="ic"></b></p><div class="datos dos"><div><span class="num" id="ia"></span>de lluvia en la semana</div><div><span class="num" id="ib"></span>de tiempo</div></div><div class="fila"><button class="b1" id="volar">¡A volar!</button><button class="b2 mini" id="intropas" hidden>Sellar pasaporte</button><button class="b2 mini" id="intromenu">Menú</button></div></div></div>
 <div id="mis" class="panel" hidden><div class="hoja ancha"><h2>Misiones</h2><ol id="lmis"></ol><button class="b1" id="cerrarm">Volver</button></div></div>
-<div id="pau" class="panel" hidden><div class="hoja"><h2>Pausa</h2><p>Arrastra el dedo para volar. Mantén presionado Lluvia cuando estés sobre el lugar. En computadora: flechas o WASD, y espacio para llover.</p><div class="fila"><button class="b1" id="seguir">Seguir</button><button class="b2" id="paupas">Pasaporte</button><button class="b2" id="salir">Salir</button></div></div></div>
+<div id="pau" class="panel" hidden><div class="hoja"><h2>Pausa</h2><p>Arrastra el dedo para volar. Mantén presionado Lluvia cuando estés sobre el lugar. En computadora: flechas o WASD, y espacio para llover.</p><p>Si vas al menú, puedes continuar este vuelo después.</p><div class="fila"><button class="b1" id="seguir">Seguir</button><button class="b2" id="paupas">Pasaporte</button><button class="b2" id="salir">Menú principal</button></div></div></div>
 <div id="postal" class="panel" hidden><img id="pofoto" alt=""><div class="hoja"><p class="et">¡Maravilla descubierta!</p><h2 id="po1"></h2><p id="po2"></p><button class="b1" id="poc">Seguir volando</button></div></div>
 <div id="pasaporte" class="panel" hidden><div id="libro"><section class="pg" id="pi"></section><section class="pg" id="pd"></section></div>
 <nav id="pnav"><button class="b2 mini" id="pant0" aria-label="Página anterior">Anterior</button><span id="ppag"></span><button class="b2 mini" id="psig" aria-label="Página siguiente">Siguiente</button><button class="b1 mini" id="psello" hidden>Sellar todo</button><button class="b2 mini" id="pcer">Cerrar</button></nav><div id="guardar" role="dialog" aria-labelledby="gt" hidden><div class="hoja"><h2 id="gt">¿Quieres recibir tu pasaporte?</h2><p>Incluye tu avance y un enlace para seguir en otro teléfono.</p><div class="fila"><button class="b1 mini" id="gmail">Por correo</button><button class="b1 mini" id="gwa">Por WhatsApp</button><button class="b2 mini" id="gno">Ahora no</button></div></div></div></div>
 <div id="fin" class="panel" hidden><div class="hoja"><h2 id="f1"></h2><p id="f2"></p><canvas id="finmapa"></canvas><div class="datos"><div><span class="num" id="fa"></span>lugares</div><div><span class="num" id="fb"></span>gotas</div><div><span class="num" id="fc"></span>puntos</div></div><ul id="logros"></ul><p id="rec"></p><div class="fila"><button class="b1" id="otra">Volar otra vez</button><button class="b2" id="casa">Inicio</button></div></div></div>
+<div id="permiso" role="dialog" aria-labelledby="pmt" hidden><div class="hoja"><h2 id="pmt">¿Guardamos tus datos?</h2><p>Para enviarte el pasaporte guardaremos tu nombre, tu correo y tu avance. Puedes borrarlos desde el mismo correo. Si eres menor de edad, usa el correo de un adulto.</p><div class="fila"><button class="b1 mini" id="pmsi">Acepto, enviar</button><button class="b2 mini" id="pmno">No</button></div></div></div>
 <div id="nota" role="status" hidden></div>
 <button id="pant" hidden aria-label="Entrar a pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="entra" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><path class="sale" d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></svg></button>
 </div>
-<script src="lib/three.min.js?v=my4j5jau"></script>
-<script src="mapa.js?v=my4j5jau"></script>
-<script src="departamentos.js?v=my4j5jau"></script>
-<script src="nubis3d_datos.js?v=my4j5jau"></script>
-<script src="nubis3d.js?v=my4j5jau"></script>
-<script src="sonido.js?v=my4j5jau"></script>
-<script src="lagos.js?v=my4j5jau"></script>
-<script src="maravillas.js?v=my4j5jau"></script>
-<script src="mundo.js?v=my4j5jau"></script>
-<script src="config.js?v=my4j5jau"></script>
-<script src="pasaporte.js?v=my4j5jau"></script>
-<script src="juego.js?v=my4j5jau"></script>
+<script src="lib/three.min.js?v=my4pdlgx"></script>
+<script src="mapa.js?v=my4pdlgx"></script>
+<script src="departamentos.js?v=my4pdlgx"></script>
+<script src="nubis3d_datos.js?v=my4pdlgx"></script>
+<script src="nubis3d.js?v=my4pdlgx"></script>
+<script src="sonido.js?v=my4pdlgx"></script>
+<script src="lagos.js?v=my4pdlgx"></script>
+<script src="maravillas.js?v=my4pdlgx"></script>
+<script src="mundo.js?v=my4pdlgx"></script>
+<script src="config.js?v=my4pdlgx"></script>
+<script src="pasaporte.js?v=my4pdlgx"></script>
+<script src="juego.js?v=my4pdlgx"></script>
 </body>
 </html>
