@@ -77,7 +77,7 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 #racha{position:absolute;left:62px;bottom:52px;background:var(--sol);color:var(--noche);border-radius:10px;padding:3px 10px 4px;font-size:18px;white-space:nowrap}
 .hoja.ancha{width:min(100%,680px)}
 .cul{margin:0 0 8px!important;font-size:16px}.cul b{color:#1d6b30}
-#postal{align-items:flex-end;padding-bottom:16px;pointer-events:none}#postal .hoja{pointer-events:auto;padding:10px 14px 14px 20px;width:min(94%,640px);display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;text-align:left}#postal .hoja>:not(button){grid-column:1}#postal #poc{grid-column:2;grid-row:1/4;font-size:19px;padding:10px 18px}#postal h2{font-size:24px;margin:0}#postal p{margin:2px 0 0;font-size:15px}#postal .et{margin:0;color:var(--azul);font:400 16px "Lilita One",sans-serif}[data-v=postal] #pant,[data-v=pasaporte] #pant{display:none}
+#postal{align-items:flex-end;padding-bottom:16px;pointer-events:none}#postal .hoja{position:relative;z-index:1;pointer-events:auto;padding:10px 14px 14px 20px;width:min(94%,640px);display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;text-align:left}#postal .hoja>:not(button){grid-column:1}#postal #poc{grid-column:2;grid-row:1/4;font-size:19px;padding:10px 18px}#postal h2{font-size:24px;margin:0}#postal p{margin:2px 0 0;font-size:15px}#postal .et{margin:0;color:var(--azul);font:400 16px "Lilita One",sans-serif}#pofoto{position:absolute;left:3%;top:4%;height:calc(100% - 128px);max-width:50%;aspect-ratio:3/2;object-fit:cover;border:8px solid #fff;border-radius:6px;box-shadow:0 8px 22px #0006;transform:translateX(-125%) rotate(-14deg)}#pofoto.entra{transform:rotate(-2.5deg);transition:transform .6s cubic-bezier(.2,1.2,.4,1)}[data-v=postal] #pant,[data-v=pasaporte] #pant{display:none}
 .glo{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--rojo);color:#fff;font-size:14px;line-height:22px}
 #pasaporte{flex-direction:column;gap:8px;padding:8px 12px;background:#07306fcc}#libro{display:grid;grid-template-columns:1fr 1fr;width:min(100%,1000px);flex:1 1 0;max-height:620px;background:#0b3b86;border-radius:16px;padding:7px;box-shadow:0 8px 0 #04204d}
 .pg{background:#fdf6e3 repeating-radial-gradient(circle at 50% 120%,#1fa9e611 0 2px,transparent 2px 11px);padding:10px 12px;overflow:hidden;display:flex;flex-direction:column}#pi{border-radius:10px 2px 2px 10px;box-shadow:inset -12px 0 14px -12px #0005}#pd{border-radius:2px 10px 10px 2px;box-shadow:inset 12px 0 14px -12px #0005}
@@ -156,24 +156,24 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 <div id="intro" class="panel" hidden><div class="hoja"><div id="previa" hidden><b id="pv1"></b><span id="pv2"></span></div><p id="i0"></p><h2 id="i1"></h2><p id="i2"></p><p class="cul">Cultivo: <b id="ic"></b></p><div class="datos dos"><div><span class="num" id="ia"></span>de lluvia en la semana</div><div><span class="num" id="ib"></span>de tiempo</div></div><div class="fila"><button class="b1" id="volar">¡A volar!</button><button class="b2 mini" id="intropas" hidden>Sellar pasaporte</button></div></div></div>
 <div id="mis" class="panel" hidden><div class="hoja ancha"><h2>Misiones</h2><ol id="lmis"></ol><button class="b1" id="cerrarm">Volver</button></div></div>
 <div id="pau" class="panel" hidden><div class="hoja"><h2>Pausa</h2><p>Arrastra el dedo para volar. Mantén presionado Lluvia cuando estés sobre el lugar. En computadora: flechas o WASD, y espacio para llover.</p><div class="fila"><button class="b1" id="seguir">Seguir</button><button class="b2" id="paupas">Pasaporte</button><button class="b2" id="salir">Salir</button></div></div></div>
-<div id="postal" class="panel" hidden><div class="hoja"><p class="et">¡Maravilla descubierta!</p><h2 id="po1"></h2><p id="po2"></p><button class="b1" id="poc">Seguir volando</button></div></div>
+<div id="postal" class="panel" hidden><img id="pofoto" alt=""><div class="hoja"><p class="et">¡Maravilla descubierta!</p><h2 id="po1"></h2><p id="po2"></p><button class="b1" id="poc">Seguir volando</button></div></div>
 <div id="pasaporte" class="panel" hidden><div id="libro"><section class="pg" id="pi"></section><section class="pg" id="pd"></section></div>
 <nav id="pnav"><button class="b2 mini" id="pant0" aria-label="Página anterior">Anterior</button><span id="ppag"></span><button class="b2 mini" id="psig" aria-label="Página siguiente">Siguiente</button><button class="b1 mini" id="psello" hidden>Sellar todo</button><button class="b2 mini" id="pcer">Cerrar</button></nav><div id="guardar" role="dialog" aria-labelledby="gt" hidden><div class="hoja"><h2 id="gt">¿Quieres recibir tu pasaporte?</h2><p>Incluye tu avance y un enlace para seguir en otro teléfono.</p><div class="fila"><button class="b1 mini" id="gmail">Por correo</button><button class="b1 mini" id="gwa">Por WhatsApp</button><button class="b2 mini" id="gno">Ahora no</button></div></div></div></div>
 <div id="fin" class="panel" hidden><div class="hoja"><h2 id="f1"></h2><p id="f2"></p><canvas id="finmapa"></canvas><div class="datos"><div><span class="num" id="fa"></span>lugares</div><div><span class="num" id="fb"></span>gotas</div><div><span class="num" id="fc"></span>puntos</div></div><ul id="logros"></ul><p id="rec"></p><div class="fila"><button class="b1" id="otra">Volar otra vez</button><button class="b2" id="casa">Inicio</button></div></div></div>
 <div id="nota" role="status" hidden></div>
 <button id="pant" hidden aria-label="Entrar a pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="entra" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><path class="sale" d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></svg></button>
 </div>
-<script src="lib/three.min.js?v=my4hvbr7"></script>
-<script src="mapa.js?v=my4hvbr7"></script>
-<script src="departamentos.js?v=my4hvbr7"></script>
-<script src="nubis3d_datos.js?v=my4hvbr7"></script>
-<script src="nubis3d.js?v=my4hvbr7"></script>
-<script src="sonido.js?v=my4hvbr7"></script>
-<script src="lagos.js?v=my4hvbr7"></script>
-<script src="maravillas.js?v=my4hvbr7"></script>
-<script src="mundo.js?v=my4hvbr7"></script>
-<script src="config.js?v=my4hvbr7"></script>
-<script src="pasaporte.js?v=my4hvbr7"></script>
-<script src="juego.js?v=my4hvbr7"></script>
+<script src="lib/three.min.js?v=my4j5jau"></script>
+<script src="mapa.js?v=my4j5jau"></script>
+<script src="departamentos.js?v=my4j5jau"></script>
+<script src="nubis3d_datos.js?v=my4j5jau"></script>
+<script src="nubis3d.js?v=my4j5jau"></script>
+<script src="sonido.js?v=my4j5jau"></script>
+<script src="lagos.js?v=my4j5jau"></script>
+<script src="maravillas.js?v=my4j5jau"></script>
+<script src="mundo.js?v=my4j5jau"></script>
+<script src="config.js?v=my4j5jau"></script>
+<script src="pasaporte.js?v=my4j5jau"></script>
+<script src="juego.js?v=my4j5jau"></script>
 </body>
 </html>
