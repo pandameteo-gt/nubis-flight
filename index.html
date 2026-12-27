@@ -180,7 +180,7 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 </div>
 <div id="intro" class="panel" hidden><div class="hoja"><div id="previa" hidden><b id="pv1"></b><span id="pv2"></span></div><p id="i0"></p><h2 id="i1"></h2><p id="i2"></p><p class="cul">Cultivo: <b id="ic"></b></p><p class="cul reg"><span id="irl">Región climática</span>: <b id="ir"></b><small id="irt"></small></p><div class="datos dos"><div><span class="num" id="ia"></span>de lluvia en la semana</div><div><span class="num" id="ib"></span>de tiempo</div></div><div class="fila"><button class="b1" id="volar">¡A volar!</button><button class="b2 mini" id="intropas" hidden>Sellar pasaporte</button><button class="b2 mini" id="intromenu">Menú</button></div></div></div>
 <div id="mis" class="panel" hidden><div class="hoja ancha"><h2>Misiones</h2><ol id="lmis"></ol><button class="b1" id="cerrarm">Volver</button></div></div>
-<div id="pau" class="panel" hidden><div class="hoja"><h2>Pausa</h2><p>Arrastra el dedo para volar. Mantén presionado Lluvia cuando estés sobre el lugar. Toca dos veces a Nubis para usar su superpoder; también deshace las nubes de tormenta. Los aros los dejan las ráfagas de viento: crúzalos y te empujan. En computadora: flechas o WASD, espacio para llover y Shift para el superpoder.</p><p>Si vas al menú, puedes continuar este vuelo después.</p><label class="volmus">Música<input type="range" min="0" max="100" step="5" aria-label="Volumen de la música"></label><div class="ajg"><label class="graf">Gráficos<select aria-label="Calidad de los gráficos"></select></label><label class="desenf"><input type="checkbox">Desenfoque al acelerar</label></div><div class="fila"><button class="b1" id="seguir">Seguir</button><button class="b2" id="paupas">Pasaporte</button><button class="b2" id="salir">Menú principal</button></div></div></div>
+<div id="pau" class="panel" hidden><div class="hoja"><h2>Pausa</h2><p>Arrastra el dedo para volar. Mantén presionado Lluvia cuando estés sobre el lugar. Toca dos veces a Nubis para usar su superpoder; también deshace las nubes de tormenta. Si entras en su círculo, el rayo te quita toda la lluvia. Los aros los dejan las ráfagas de viento: crúzalos y te empujan. En computadora: flechas o WASD, espacio para llover y Shift para el superpoder.</p><p>Si vas al menú, puedes continuar este vuelo después.</p><label class="volmus">Música<input type="range" min="0" max="100" step="5" aria-label="Volumen de la música"></label><div class="ajg"><label class="graf">Gráficos<select aria-label="Calidad de los gráficos"></select></label><label class="desenf"><input type="checkbox">Desenfoque al acelerar</label></div><div class="fila"><button class="b1" id="seguir">Seguir</button><button class="b2" id="paupas">Pasaporte</button><button class="b2" id="salir">Menú principal</button></div></div></div>
 <div id="postal" class="panel" hidden><img id="pofoto" alt=""><div class="hoja"><p class="et">¡Maravilla descubierta!</p><h2 id="po1"></h2><p id="po2"></p><button class="b1" id="poc">Seguir volando</button></div></div>
 <div id="pasaporte" class="panel" hidden><div id="libro"><section class="pg" id="pi"></section><section class="pg" id="pd"></section></div>
 <nav id="pnav"><button class="b2 mini" id="pant0" aria-label="Página anterior">Anterior</button><span id="ppag"></span><button class="b2 mini" id="psig" aria-label="Página siguiente">Siguiente</button><button class="b1 mini" id="psello" hidden>Sellar todo</button><button class="b2 mini" id="pcer">Cerrar</button></nav><div id="guardar" role="dialog" aria-labelledby="gt" hidden><div class="hoja"><h2 id="gt">¿Quieres recibir tu pasaporte?</h2><p>Incluye tu avance y un enlace para seguir en otro teléfono.</p><div class="fila"><button class="b1 mini" id="gmail">Por correo</button><button class="b1 mini" id="gwa">Por WhatsApp</button><button class="b2 mini" id="gno">Ahora no</button></div></div></div></div>
@@ -192,24 +192,24 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 <div id="fps" hidden></div>
 <button id="pant" hidden aria-label="Entrar a pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="entra" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><path class="sale" d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></svg></button>
 </div>
-<script src="lib/three.min.js?v=my5fidh2"></script>
-<script src="graficos.js?v=my5fidh2"></script>
-<script src="mapa.js?v=my5fidh2"></script>
-<script src="departamentos.js?v=my5fidh2"></script>
-<script src="nubis3d_datos.js?v=my5fidh2"></script>
-<script src="nubis3d.js?v=my5fidh2"></script>
-<script src="sonido.js?v=my5fidh2"></script>
-<script src="musica.js?v=my5fidh2"></script>
-<script src="lagos.js?v=my5fidh2"></script>
-<script src="relieve_datos.js?v=my5fidh2"></script>
-<script src="maravillas.js?v=my5fidh2"></script>
-<script src="bosque.js?v=my5fidh2"></script>
-<script src="particulas.js?v=my5fidh2"></script>
-<script src="tormentas.js?v=my5fidh2"></script>
-<script src="dia.js?v=my5fidh2"></script>
-<script src="mundo.js?v=my5fidh2"></script>
-<script src="config.js?v=my5fidh2"></script>
-<script src="pasaporte.js?v=my5fidh2"></script>
-<script src="juego.js?v=my5fidh2"></script>
+<script src="lib/three.min.js?v=my5g9lvl"></script>
+<script src="graficos.js?v=my5g9lvl"></script>
+<script src="mapa.js?v=my5g9lvl"></script>
+<script src="departamentos.js?v=my5g9lvl"></script>
+<script src="nubis3d_datos.js?v=my5g9lvl"></script>
+<script src="nubis3d.js?v=my5g9lvl"></script>
+<script src="sonido.js?v=my5g9lvl"></script>
+<script src="musica.js?v=my5g9lvl"></script>
+<script src="lagos.js?v=my5g9lvl"></script>
+<script src="relieve_datos.js?v=my5g9lvl"></script>
+<script src="maravillas.js?v=my5g9lvl"></script>
+<script src="bosque.js?v=my5g9lvl"></script>
+<script src="particulas.js?v=my5g9lvl"></script>
+<script src="tormentas.js?v=my5g9lvl"></script>
+<script src="dia.js?v=my5g9lvl"></script>
+<script src="mundo.js?v=my5g9lvl"></script>
+<script src="config.js?v=my5g9lvl"></script>
+<script src="pasaporte.js?v=my5g9lvl"></script>
+<script src="juego.js?v=my5g9lvl"></script>
 </body>
 </html>
