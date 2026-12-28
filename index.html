@@ -31,6 +31,7 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 #pausa{top:12px;width:auto;display:flex;align-items:center;gap:7px;padding:10px 14px;font-size:18px;background:var(--sol);box-shadow:0 3px 0 #b98a00}#pausa svg{width:20px;height:22px}#son{top:64px}
 #son svg{width:100%;height:100%;display:block}
 #reloj{position:absolute;left:14px;top:126px;color:#fff;font-weight:800;font-size:14px;line-height:1.1;text-shadow:0 1px 0 #07306f,0 0 5px #07306fcc;white-space:nowrap}#reloj b{display:block;font:400 18px/1.1 "Lilita One",sans-serif}.bajo #reloj{top:103px}.alto #reloj{top:190px}
+#idiomas{display:flex;flex-direction:column;align-items:center;gap:3px}#idiomas label{display:flex;align-items:center;gap:7px;background:var(--papel);color:var(--noche);border-radius:14px;padding:0 10px;box-shadow:0 3px 0 #07306f33}#idiomas svg{width:20px;height:20px}#idi{font:800 16px Nunito,sans-serif;color:inherit;background:none;border:0;min-height:40px;cursor:pointer}#idiomas small{display:none;color:#fff;font-weight:800;font-size:12.5px;text-shadow:0 1px 0 #07306f,0 0 5px #07306f}.maya #idiomas small{display:block}
 #mapa{position:absolute;left:12px;top:12px;width:104px;height:112px}
 #tubo{position:absolute;left:16px;bottom:26px;width:38px;height:min(calc(34*var(--vh)),210px);border:3px solid var(--papel);border-top:0;border-radius:0 0 12px 12px;background:#ffffff55;box-shadow:0 3px 0 #07306f33}
 #tubo::before{content:"";position:absolute;left:-10px;right:-10px;top:-9px;height:12px;background:var(--papel);clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
@@ -149,6 +150,8 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 .alto .idp{grid-template-columns:42% 1fr}
 .bajo #intro{padding:8px}.bajo #intro .hoja{width:calc(54*var(--vw));max-width:560px;padding:8px 14px 0;border-radius:20px}.bajo #intro .hoja p{margin:2px 0 4px!important;font-size:14px;line-height:1.25}.bajo #intro #i0{font-size:15px}.bajo #intro h2{font-size:23px;margin:0}.bajo #intro .num{font-size:21px}.bajo #intro .datos{font-size:12.5px;margin-bottom:2px}.bajo #intro .reg small{font-size:13px}
 .bajo #intro .fila{position:sticky;bottom:0;background:var(--papel);padding:4px 0 12px;margin:0}
+.bajo.maya #menu header p{display:none}.bajo.maya #menu h1{font-size:min(calc(7*var(--vw)),calc(14*var(--vh)))}.bajo #idi{min-height:34px}.bajo #idiomas{flex-direction:row;justify-content:center;gap:8px;margin-top:4px}.bajo #idiomas small{max-width:21ch;font-size:11.5px;line-height:1.15}.bajo.maya #menu #nivs{margin-top:6px}.bajo.maya #menu #acc,.bajo.maya #menu #extra{margin-top:6px}
+.alto #menu #idiomas{margin-top:4px}.alto #idi{min-height:36px}@media(max-height:700px){.alto.maya #menu header p{display:none}.alto #idiomas small{font-size:11.5px}.alto #menu{padding-top:60px;row-gap:8px}}.alto.maya #pausa{font-size:15px;padding:10px 11px;gap:5px}
 @media(prefers-reduced-motion:reduce){#aviso,#nivel{transition:none}}
 </style>
 </head>
@@ -157,6 +160,7 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 <canvas id="gl" aria-label="Nubis volando sobre Guatemala"></canvas>
 <div id="menu" class="panel">
 <div id="izq"><header><h1>Nubis <br>Flight</h1><p>Lleva la lluvia a toda Guatemala.</p></header>
+<div id="idiomas"><label data-fijo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c-7 6-7 13 0 19 7-6 7-13 0-19z"/></svg><select id="idi" aria-label="Idioma"></select></label><small data-fijo>Traducción en borrador: falta la revisión de hablantes.</small></div>
 <div class="fila" id="nivs" role="radiogroup" aria-label="Dificultad"><button role="radio" data-n="0">Tranquilo</button><button role="radio" data-n="1">Normal</button><button role="radio" data-n="2">Experto</button></div>
 <div class="fila" id="acc"><button class="b1" id="jugar"></button><div class="fila tri"><button class="b2 mini" id="vermis">Misiones</button><button class="b2 mini" id="libre">Vuelo libre</button><button class="b2 mini" id="verpas">Pasaporte <span class="glo" hidden></span></button></div></div>
 <div class="fila" id="extra" hidden><button class="b2 mini" id="inclinar" hidden>Inclinar el teléfono</button><button class="b2 mini" id="mando" hidden>Conectar mando USB</button></div>
@@ -192,24 +196,25 @@ button:focus-visible{outline:3px solid var(--noche);outline-offset:3px}
 <div id="fps" hidden></div>
 <button id="pant" hidden aria-label="Entrar a pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="entra" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><path class="sale" d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></svg></button>
 </div>
-<script src="lib/three.min.js?v=my5g9lvl"></script>
-<script src="graficos.js?v=my5g9lvl"></script>
-<script src="mapa.js?v=my5g9lvl"></script>
-<script src="departamentos.js?v=my5g9lvl"></script>
-<script src="nubis3d_datos.js?v=my5g9lvl"></script>
-<script src="nubis3d.js?v=my5g9lvl"></script>
-<script src="sonido.js?v=my5g9lvl"></script>
-<script src="musica.js?v=my5g9lvl"></script>
-<script src="lagos.js?v=my5g9lvl"></script>
-<script src="relieve_datos.js?v=my5g9lvl"></script>
-<script src="maravillas.js?v=my5g9lvl"></script>
-<script src="bosque.js?v=my5g9lvl"></script>
-<script src="particulas.js?v=my5g9lvl"></script>
-<script src="tormentas.js?v=my5g9lvl"></script>
-<script src="dia.js?v=my5g9lvl"></script>
-<script src="mundo.js?v=my5g9lvl"></script>
-<script src="config.js?v=my5g9lvl"></script>
-<script src="pasaporte.js?v=my5g9lvl"></script>
-<script src="juego.js?v=my5g9lvl"></script>
+<script src="idiomas.js?v=my71jh84"></script>
+<script src="lib/three.min.js?v=my71jh84"></script>
+<script src="graficos.js?v=my71jh84"></script>
+<script src="mapa.js?v=my71jh84"></script>
+<script src="departamentos.js?v=my71jh84"></script>
+<script src="nubis3d_datos.js?v=my71jh84"></script>
+<script src="nubis3d.js?v=my71jh84"></script>
+<script src="sonido.js?v=my71jh84"></script>
+<script src="musica.js?v=my71jh84"></script>
+<script src="lagos.js?v=my71jh84"></script>
+<script src="relieve_datos.js?v=my71jh84"></script>
+<script src="maravillas.js?v=my71jh84"></script>
+<script src="bosque.js?v=my71jh84"></script>
+<script src="particulas.js?v=my71jh84"></script>
+<script src="tormentas.js?v=my71jh84"></script>
+<script src="dia.js?v=my71jh84"></script>
+<script src="mundo.js?v=my71jh84"></script>
+<script src="config.js?v=my71jh84"></script>
+<script src="pasaporte.js?v=my71jh84"></script>
+<script src="juego.js?v=my71jh84"></script>
 </body>
 </html>
